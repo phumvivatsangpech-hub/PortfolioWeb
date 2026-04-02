@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRAC - Project Details</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/project.css">
+</head>
+<body>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><span class="logo-symbol">Ω</span><span>Portfolio</span></a>
+      <ul class="nav-menu">
+        <li><a href="works-it.html" class="nav-link" style="color:var(--accent-gold)">← Back to Works</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <header class="project-detail-header">
+      <div class="container">
+        <div class="tag-group">
+          <span class="tag tag-cyan">Hardware IoT</span>
+          <span class="tag tag-gold">Web App</span>
+        </div>
+        <h1>IRAC</h1>
+        <p style="color: var(--text-muted); font-family: var(--font-tech);">Web Development / IoT System</p>
+      </div>
+    </header>
+
+    <div class="project-content-wrapper">
+      <!-- 1. Full Details / Functionality -->
+      <section class="project-section" style="margin-top:0; padding-top:0; border-top:none;">
+        <h2>Overview &amp; Functions</h2>
+        <p class="project-text">
+          IRAC เป็นระบบตรวจสอบและควบคุมฮาร์ดแวร์ โดยทำงานแยกส่วนระหว่างตรรกะเบื้องหลัง (Backend) และส่วนแสดงผล (Frontend) อย่างชัดเจน 
+        </p>
+        <ul class="project-list">
+          <li>ใช้สำหรับการทำอะไรสักอย่างที่เกี่ยวกับ Hardware IoT</li>
+          <li>มีระบบหน้าแดชบอร์ดเพื่อให้ผู้ใช้งานสามารถตรวจสอบสถานะได้</li>
+          <li>มีระบบหลังบ้านหรือ API ที่รับผิดชอบการประมวลผลข้อมูล</li>
+        </ul>
+      </section>
+
+      <!-- 2. Languages / Tech Stack -->
+      <section class="project-section">
+        <h2>Tech Stack</h2>
+        <p class="project-text" style="font-size:1rem;color:var(--text-muted)">เปอร์เซ็นต์ภาษาที่ใช้พัฒนา (สามารถแก้ไขตัวเลขในไฟล์ HTML ได้เลย)</p>
+        
+        <div class="lang-stats">
+          <div class="lang-bar">
+            <!-- ปรับแก้ width ตาม % จริง -->
+            <div class="lang-segment" style="width: 55%; background-color: #f1e05a;"></div> <!-- JS -->
+            <div class="lang-segment" style="width: 30%; background-color: #e34c26;"></div> <!-- HTML -->
+            <div class="lang-segment" style="width: 15%; background-color: #563d7c;"></div> <!-- CSS -->
+          </div>
+          <div class="lang-legend">
+            <div class="lang-item"><div class="lang-item-color" style="background-color: #f1e05a;"></div> JavaScript 55%</div>
+            <div class="lang-item"><div class="lang-item-color" style="background-color: #e34c26;"></div> HTML 30%</div>
+            <div class="lang-item"><div class="lang-item-color" style="background-color: #563d7c;"></div> CSS 15%</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Screenshots -->
+      <section class="project-section">
+        <h2>Screenshots</h2>
+        <!-- 💡 ใส่แท็กรูปภาพ <img> ด้านใน div นี้ได้เลย 💡 -->
+        <div class="screenshot-container">
+          <p><!-- <img src="assets/images/your-screenshot.jpg" alt="Screenshot"> --> [ Placeholder: เตรียมใส่รูปภาพผลงาน ]</p>
+        </div>
+      </section>
+
+      <!-- 4. What needs improvement -->
+      <section class="project-section">
+        <h2>Future Improvements</h2>
+        <ul class="project-list">
+          <li>การปรับปรุงประสิทธิภาพการ query ข้อมูลจากฐานข้อมูล</li>
+          <li>การเพิ่มฟีเจอร์การแจ้งเตือน (Notifications) ให้ผู้ใช้</li>
+        </ul>
+      </section>
+
+      <!-- 5. Metadata & Links -->
+      <section class="project-section">
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Date Developed</span>
+            <span class="meta-value">2024</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Role</span>
+            <span class="meta-value">Full Stack Developer</span>
+          </div>
+        </div>
+
+        <div class="project-links">
+          <a href="https://github.com/phumvivatsangpech-hub/irac_Backend.git" target="_blank" class="btn btn-outline" style="padding:12px 24px">
+            <span style="font-family:var(--font-mono)">⌥</span> GitHub (Backend)
+          </a>
+          <a href="https://github.com/phumvivatsangpech-hub/irac_Fontend.git" target="_blank" class="btn btn-outline" style="padding:12px 24px">
+            <span style="font-family:var(--font-mono)">⌥</span> GitHub (Frontend)
+          </a>
+          <a href="#" target="_blank" class="btn" style="padding:12px 24px;background:var(--accent-gold);color:#000">Live Website ↗</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/bg-canvas.js"></script>
+</body>
+</html>

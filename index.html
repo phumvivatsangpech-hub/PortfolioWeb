@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of a Full Stack Developer and Sound Engineer — 3rd Year IT & Data Science student at Burapha University, Chanthaburi Campus.">
+  <title>Portfolio — Full Stack Developer & Sound Engineer</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <!-- ── Custom Cursor ── -->
+  <div class="cursor-dot"  id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ══════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+
+      <!-- Logo -->
+      <a href="index.html" class="nav-logo">
+        <span class="logo-symbol">Ω</span>
+        <span data-i18n="nav.home">Portfolio</span>
+      </a>
+
+      <!-- Hamburger (mobile) -->
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Menu -->
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html"   class="nav-link active" data-page="index.html" data-i18n="nav.home">Home</a></li>
+        <li><a href="about.html"   class="nav-link" data-page="about.html" data-i18n="nav.about">About</a></li>
+
+        <!-- Works dropdown -->
+        <li class="nav-item-dropdown">
+          <a href="#" class="nav-link dropdown-trigger" data-i18n="nav.works">
+            Works <span class="arrow">▾</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li>
+              <a href="works-it.html" class="dropdown-item" data-page="works-it.html">
+                <span class="item-icon">💻</span>
+                <span data-i18n="nav.works.it">IT &amp; Data Science</span>
+              </a>
+            </li>
+            <li>
+              <a href="works-music.html" class="dropdown-item" data-page="works-music.html">
+                <span class="item-icon">🎵</span>
+                <span data-i18n="nav.works.music">Music &amp; Sound</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li><a href="resume.html"  class="nav-link" data-page="resume.html" data-i18n="nav.resume">Resume</a></li>
+        <li><a href="contact.html" class="nav-link" data-page="contact.html" data-i18n="nav.contact">Contact</a></li>
+
+        <!-- Language Toggle -->
+        <li>
+          <div class="lang-toggle">
+            <button class="lang-btn active" data-lang="en">EN</button>
+            <button class="lang-btn"        data-lang="th">TH</button>
+          </div>
+        </li>
+      </ul>
+
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       HERO SECTION
+  ══════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <!-- Floating statue -->
+    <div class="hero-statue-wrap" data-parallax="0.25">
+      <img src="assets/images/greek_statue.png"
+           alt="Greek statue decoration"
+           class="hero-statue float-gentle"
+           id="heroStatue">
+    </div>
+
+    <!-- Hero content -->
+    <div class="container hero-content">
+      <div class="hero-text">
+
+        <!-- Greeting -->
+        <div class="hero-greeting hero-animate-1">
+          <span class="label-tech" data-i18n="hero.greeting">Hello, I'm</span>
+        </div>
+
+        <!-- Name -->
+        <h1 class="heading-xl hero-name hero-animate-2">
+          <span data-i18n="hero.name" data-scramble>YOUR NAME</span>
+        </h1>
+
+        <!-- Roles -->
+        <div class="hero-roles hero-animate-3">
+          <span class="hero-role text-gold" data-i18n="hero.role1">Full Stack Developer</span>
+          <span class="hero-separator">×</span>
+          <span class="hero-role" data-i18n="hero.role2">Sound Engineer</span>
+        </div>
+
+        <!-- Desc -->
+        <p class="hero-desc hero-animate-4" data-i18n="hero.desc">
+          3rd-Year IT &amp; Data Science Student at Burapha University, Chanthaburi Campus.
+          Crafting digital experiences where technology meets art.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-cta hero-animate-5">
+          <a href="works-it.html" class="btn btn-gold">
+            <span data-i18n="hero.btn.works">See My Works</span>
+            <span>→</span>
+          </a>
+          <a href="contact.html" class="btn btn-outline">
+            <span data-i18n="hero.btn.contact">Get In Touch</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Greek split-image card (hero feature) -->
+      <div class="hero-card-wrap hero-animate-4">
+        <div class="hero-feature-card">
+          <div class="split-wrap" style="height:380px; border-radius: 12px;">
+            <div class="split-top" style="background-image:url('assets/images/greek_statue.png')"></div>
+            <div class="split-bot" style="background-image:url('assets/images/greek_statue.png')"></div>
+            <div class="split-label" data-i18n="hero.greeting">Hello, I'm</div>
+          </div>
+          <div class="feature-card-meta">
+            <span class="label-tech">Burapha University · Chanthaburi</span>
+            <span class="tag tag-gold">IT &amp; Data Science</span>
+            <span class="tag tag-cyan">Sound Engineering</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero-scroll">
+      <span data-i18n="hero.scroll">Scroll to explore</span>
+      <span class="scroll-line"></span>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ABOUT SNAPSHOT
+  ══════════════════════════════════════════ -->
+  <section class="section section-about-snap" id="about-snap">
+    <div class="container">
+
+      <div class="about-snap-grid">
+
+        <!-- Text side -->
+        <div class="about-snap-text">
+          <div class="section-label reveal">
+            <span class="label-tech" data-i18n="about.label">About Me</span>
+          </div>
+          <h2 class="heading-lg reveal" style="transition-delay:0.1s" data-i18n="about.title">
+            Where Technology<br>Meets Artistry
+          </h2>
+          <p class="about-snap-desc reveal" style="transition-delay:0.2s" data-i18n="about.desc">
+            I am a passionate student who bridges the world of code and sound.
+            Authorized by my professor to pursue Sound Engineering alongside my IT studies
+            — a testament to recognizing unique cross-disciplinary talent.
+          </p>
+          <a href="about.html" class="btn btn-outline reveal" style="transition-delay:0.3s">
+            <span data-i18n="about.btn">Read Full Story</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <!-- Stats side -->
+        <div class="about-snap-stats stagger-children">
+          <div class="stat-card reveal">
+            <span class="stat-num text-gold">3</span>
+            <span class="stat-label">Years of Coding</span>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-num text-cyan">2</span>
+            <span class="stat-label">Career Tracks</span>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-num text-gold">∞</span>
+            <span class="stat-label">Passion</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Greek column accent -->
+    <img src="assets/images/greek_columns.png"
+         alt=""
+         class="section-deco-columns"
+         aria-hidden="true"
+         data-parallax="0.1">
+  </section>
+
+  <!-- Greek ornament divider -->
+  <div class="container">
+    <div class="greek-ornament">— · ⚡ · —</div>
+    <div class="divider"></div>
+    <div class="greek-ornament">— · ⚡ · —</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       FEATURED WORKS
+  ══════════════════════════════════════════ -->
+  <section class="section section-works" id="works">
+    <div class="container">
+
+      <div class="section-label reveal">
+        <span class="label-tech" data-i18n="works.label">Featured Works</span>
+      </div>
+      <h2 class="heading-lg reveal" style="transition-delay:0.1s" data-i18n="works.title">
+        Selected Projects
+      </h2>
+
+      <!-- Works Grid -->
+      <div class="works-grid stagger-children" style="margin-top:50px">
+
+        <!-- Card 1 — IT Project -->
+        <article class="project-card reveal">
+          <div class="split-wrap" style="height:220px">
+            <div class="split-top" style="background-image:url('assets/images/greek_statue.png')"></div>
+            <div class="split-bot" style="background-image:url('assets/images/greek_statue.png')"></div>
+            <div class="split-label" data-i18n="works.it.label">IT &amp; Data</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag tag-gold">Web Dev</span>
+              <span class="tag tag-cyan">Python</span>
+            </div>
+            <!-- EDIT: Change project title & description below -->
+            <h3 class="card-title" data-i18n="works.p1.title">Project Title One</h3>
+            <p class="card-desc" data-i18n="works.p1.desc">A brief description of this project. Replace with your actual project details.</p>
+            <div class="card-footer">
+              <a href="works-it.html" class="card-link">
+                <span>View Project</span> <span>→</span>
+              </a>
+              <!-- EDIT: Add GitHub link here -->
+              <a href="#" class="social-btn" title="GitHub">⌥</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 — IT Project -->
+        <article class="project-card reveal">
+          <div class="split-wrap" style="height:220px">
+            <div class="split-top" style="background-image:url('assets/images/greek_columns.png')"></div>
+            <div class="split-bot" style="background-image:url('assets/images/greek_columns.png')"></div>
+            <div class="split-label" data-i18n="works.it.label">IT &amp; Data</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag tag-gold">Full Stack</span>
+              <span class="tag tag-purple">Database</span>
+            </div>
+            <!-- EDIT -->
+            <h3 class="card-title" data-i18n="works.p2.title">Project Title Two</h3>
+            <p class="card-desc" data-i18n="works.p2.desc">A brief description of this project. Replace with your actual project details.</p>
+            <div class="card-footer">
+              <a href="works-it.html" class="card-link">
+                <span>View Project</span> <span>→</span>
+              </a>
+              <a href="#" class="social-btn" title="GitHub">⌥</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 — Music Project -->
+        <article class="project-card reveal">
+          <div class="split-wrap" style="height:220px">
+            <div class="split-top" style="background-image:url('assets/images/greek_nike.png')"></div>
+            <div class="split-bot" style="background-image:url('assets/images/greek_nike.png')"></div>
+            <div class="split-label" data-i18n="works.music.label">Music &amp; Sound</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag tag-cyan">Sound Engineering</span>
+              <span class="tag tag-gold">Production</span>
+            </div>
+            <!-- EDIT -->
+            <h3 class="card-title" data-i18n="works.p3.title">Sound Project One</h3>
+            <p class="card-desc" data-i18n="works.p3.desc">A brief description of your sound engineering work or music production.</p>
+            <div class="card-footer">
+              <a href="works-music.html" class="card-link">
+                <span>View Project</span> <span>→</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div><!-- /works-grid -->
+
+      <!-- View all btn -->
+      <div style="text-align:center; margin-top:50px" class="reveal">
+        <a href="works-it.html" class="btn btn-outline">
+          <span data-i18n="works.btn">View All Works</span>
+          <span>→</span>
+        </a>
+      </div>
+
+    </div><!-- /container -->
+
+    <!-- Floating deco statue -->
+    <img src="assets/images/greek_nike.png"
+         alt=""
+         class="section-deco-nike float-drift"
+         aria-hidden="true"
+         data-parallax="0.2">
+
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SKILLS SNAPSHOT
+  ══════════════════════════════════════════ -->
+  <section class="section section-skills" id="skills">
+    <div class="container">
+
+      <div class="section-label reveal">
+        <span class="label-tech" data-i18n="skills.label">Skills</span>
+      </div>
+      <h2 class="heading-lg reveal" data-i18n="skills.title">What I Bring</h2>
+
+      <div class="skills-layout">
+
+        <!-- Tech Skills -->
+        <div class="skills-group reveal" style="transition-delay:0.1s">
+          <h3 class="skills-group-title">
+            <span>💻</span> Development
+          </h3>
+          <!-- EDIT: Change skill names and percentage (data-pct) -->
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">HTML / CSS / JS</span>
+              <span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-bar-fill" data-pct="85"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Python</span>
+              <span class="skill-pct">75%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-bar-fill" data-pct="75"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Database / SQL</span>
+              <span class="skill-pct">70%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-bar-fill" data-pct="70"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sound Skills -->
+        <div class="skills-group reveal" style="transition-delay:0.2s">
+          <h3 class="skills-group-title">
+            <span>🎵</span> Sound &amp; Music
+          </h3>
+          <!-- EDIT -->
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Sound Engineering</span>
+              <span class="skill-pct">80%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-bar-fill" data-pct="80"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Music Production</span>
+              <span class="skill-pct">75%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-bar-fill" data-pct="75"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Audio Mixing &amp; Mastering</span>
+              <span class="skill-pct">70%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-bar-fill" data-pct="70"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tags tech stack -->
+        <div class="skills-group reveal" style="transition-delay:0.3s">
+          <h3 class="skills-group-title">
+            <span>⚡</span> Tech Stack
+          </h3>
+          <div class="skills-tags">
+            <!-- EDIT: Add/remove your actual tech stack -->
+            <span class="tag tag-gold">React</span>
+            <span class="tag tag-cyan">Node.js</span>
+            <span class="tag tag-purple">Python</span>
+            <span class="tag tag-gold">MySQL</span>
+            <span class="tag tag-cyan">Git</span>
+            <span class="tag tag-gold">Figma</span>
+            <span class="tag tag-purple">FL Studio</span>
+            <span class="tag tag-cyan">Pro Tools</span>
+            <span class="tag tag-gold">Arduino</span>
+          </div>
+        </div>
+
+      </div><!-- /skills-layout -->
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       MARQUEE STRIP
+  ══════════════════════════════════════════ -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>Full Stack Developer</span>
+      <span class="marquee-dot">·</span>
+      <span>Sound Engineer</span>
+      <span class="marquee-dot">·</span>
+      <span>IT &amp; Data Science</span>
+      <span class="marquee-dot">·</span>
+      <span>Burapha University</span>
+      <span class="marquee-dot">·</span>
+      <span>Music Production</span>
+      <span class="marquee-dot">·</span>
+      <span>Web Design</span>
+      <span class="marquee-dot">·</span>
+      <!-- Duplicate for seamless loop -->
+      <span>Full Stack Developer</span>
+      <span class="marquee-dot">·</span>
+      <span>Sound Engineer</span>
+      <span class="marquee-dot">·</span>
+      <span>IT &amp; Data Science</span>
+      <span class="marquee-dot">·</span>
+      <span>Burapha University</span>
+      <span class="marquee-dot">·</span>
+      <span>Music Production</span>
+      <span class="marquee-dot">·</span>
+      <span>Web Design</span>
+      <span class="marquee-dot">·</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="nav-logo" style="margin-bottom:12px">
+            <span class="logo-symbol">Ω</span>
+            <span>Portfolio</span>
+          </div>
+          <!-- EDIT: Change this tagline if you like -->
+          <p class="footer-tagline" data-i18n="footer.tagline">
+            "Built with code, shaped by sound, inspired by the ancient."
+          </p>
+        </div>
+
+        <!-- EDIT: Add your actual social links (href) -->
+        <div class="footer-social">
+          <a href="#" class="social-btn" title="GitHub" target="_blank">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.7C6.73 19.91 6.14 18 6.14 18c-.45-1.15-1.1-1.46-1.1-1.46-.9-.62.07-.6.07-.6 1 .07 1.52 1.02 1.52 1.02.88 1.51 2.31 1.07 2.87.82.09-.64.35-1.07.63-1.32C7.14 16.21 4.9 15.4 4.9 11.6c0-1.13.4-2.05 1.05-2.77-.1-.26-.46-1.31.1-2.73 0 0 .86-.28 2.82 1.05A9.85 9.85 0 0 1 12 6.84a9.85 9.85 0 0 1 2.13.29c1.96-1.33 2.82-1.05 2.82-1.05.56 1.42.2 2.47.1 2.73.65.72 1.05 1.64 1.05 2.77 0 3.81-2.25 4.65-4.39 4.9.35.3.65.89.65 1.79v2.66c0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-btn" title="LinkedIn" target="_blank">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM6.89 20.45H3.78V9h3.11v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46C23.2 24 24 23.23 24 22.28V1.72C24 .77 23.2 0 22.23 0z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-btn" title="Facebook" target="_blank">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/>
+            </svg>
+          </a>
+        </div>
+
+      </div><!-- /footer-inner -->
+
+      <div class="footer-bottom">
+        <span>© 2025 <!-- EDIT: Your Name -->. <span data-i18n="footer.rights">All rights reserved.</span></span>
+        <!-- Visitor Counter -->
+        <div id="visitorCounter" title="Total page views"></div>
+        <span class="label-tech" style="font-size:0.68rem">Designed &amp; Built with ❤️</span>
+      </div>
+
+    </div>
+  </footer>
+  <!-- ── Scripts ── -->
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/visitor-counter.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/bg-canvas.js"></script>
+  <script src="js/audio-ambient.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof initLanguage === 'function') initLanguage();
+      if (typeof initVisitorCounter === 'function') initVisitorCounter();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Resume — Full Stack Developer & Sound Engineer CV.">
+  <title>Resume · Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .page-header {
+      padding:160px 0 80px;
+      text-align:center; position:relative; overflow:hidden;
+    }
+    .page-header h1 {
+      font-family:var(--font-display);
+      font-size:clamp(2.5rem,6vw,5.5rem);
+      font-weight:900; line-height:1; margin-bottom:12px;
+    }
+    .page-header-orb {
+      position:absolute; width:500px; height:500px;
+      top:-150px; right:-50px;
+      background:rgba(201,168,76,0.08);
+      filter:blur(100px); border-radius:50%; pointer-events:none;
+    }
+
+    /* Resume layout */
+    .resume-layout {
+      display:grid;
+      grid-template-columns: 280px 1fr;
+      gap: 50px;
+      align-items:start;
+    }
+    @media (max-width:800px) { .resume-layout { grid-template-columns:1fr; } }
+
+    /* Sidebar */
+    .resume-sidebar {
+      position:sticky; top:100px;
+    }
+    .resume-contact-card {
+      background:var(--bg-card);
+      border:1px solid rgba(201,168,76,0.12);
+      border-radius:var(--radius-lg);
+      padding:28px;
+      margin-bottom:24px;
+    }
+    .resume-avatar {
+      width:80px; height:80px;
+      border-radius:50%;
+      background:linear-gradient(135deg, var(--accent-purple), var(--accent-gold));
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--font-display); font-size:2rem;
+      color:rgba(255,255,255,0.8);
+      margin-bottom:16px;
+    }
+    .resume-name {
+      font-family:var(--font-display); font-size:1.3rem; font-weight:700;
+      margin-bottom:4px;
+    }
+    .resume-role-tag {
+      font-family:var(--font-tech); font-size:0.72rem;
+      color:var(--accent-gold); letter-spacing:0.12em;
+      text-transform:uppercase; margin-bottom:16px;
+    }
+    .resume-contact-list { display:flex; flex-direction:column; gap:10px; }
+    .resume-contact-item {
+      display:flex; align-items:center; gap:10px;
+      font-size:0.82rem; color:var(--text-muted);
+    }
+    .resume-contact-icon { color:var(--accent-gold); min-width:16px; }
+
+    /* Download CTA */
+    .download-card {
+      background:linear-gradient(135deg, rgba(201,168,76,0.12), rgba(74,45,143,0.15));
+      border:1px solid rgba(201,168,76,0.2);
+      border-radius:var(--radius-md);
+      padding:20px;
+      text-align:center;
+    }
+    .download-card p {
+      font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;
+    }
+
+    /* Resume sections */
+    .resume-section { margin-bottom:56px; }
+    .resume-section-title {
+      font-family:var(--font-display);
+      font-size:1.6rem; font-weight:700;
+      margin-bottom:28px;
+      display:flex; align-items:center; gap:12px;
+      padding-bottom:14px;
+      border-bottom:1px solid rgba(201,168,76,0.12);
+    }
+
+    /* CV entries */
+    .cv-entry {
+      display:grid;
+      grid-template-columns:100px 1fr;
+      gap:20px;
+      margin-bottom:28px;
+      padding-bottom:28px;
+      border-bottom:1px solid rgba(255,255,255,0.04);
+    }
+    .cv-entry:last-child { border-bottom:none; padding-bottom:0; }
+    .cv-year {
+      font-family:var(--font-tech); font-size:0.72rem;
+      color:var(--accent-gold); letter-spacing:0.1em;
+      text-transform:uppercase; padding-top:4px;
+      text-align:right;
+    }
+    .cv-content-title {
+      font-family:var(--font-serif); font-size:1.1rem; font-weight:600;
+      margin-bottom:2px;
+    }
+    .cv-content-org {
+      font-family:var(--font-tech); font-size:0.78rem;
+      color:var(--text-muted); margin-bottom:8px;
+    }
+    .cv-content-desc {
+      font-size:0.875rem; color:var(--text-muted); line-height:1.75;
+    }
+
+    /* Skills grid */
+    .skills-two-col {
+      display:grid; grid-template-columns:1fr 1fr; gap:40px;
+    }
+    @media (max-width:600px) { .skills-two-col { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><span class="logo-symbol">Ω</span><span>Portfolio</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html"   class="nav-link" data-i18n="nav.home">Home</a></li>
+        <li><a href="about.html"   class="nav-link" data-i18n="nav.about">About</a></li>
+        <li class="nav-item-dropdown">
+          <a href="#" class="nav-link dropdown-trigger" data-i18n="nav.works">Works <span class="arrow">▾</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="works-it.html"    class="dropdown-item"><span class="item-icon">💻</span><span data-i18n="nav.works.it">IT &amp; Data Science</span></a></li>
+            <li><a href="works-music.html" class="dropdown-item"><span class="item-icon">🎵</span><span data-i18n="nav.works.music">Music &amp; Sound</span></a></li>
+          </ul>
+        </li>
+        <li><a href="resume.html"  class="nav-link active" data-i18n="nav.resume">Resume</a></li>
+        <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+        <li><div class="lang-toggle"><button class="lang-btn active" data-lang="en">EN</button><button class="lang-btn" data-lang="th">TH</button></div></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-orb"></div>
+    <p class="label-tech hero-animate-1" data-i18n="resume.label">Resume</p>
+    <h1 class="hero-animate-2">
+      Curriculum <span class="text-gold">Vitae</span>
+    </h1>
+    <p class="hero-animate-3" style="color:var(--text-muted);max-width:480px;margin:16px auto 0">
+      Full Stack Developer × Sound Engineer
+    </p>
+  </div>
+
+  <main class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="resume-layout">
+
+        <!-- Sidebar -->
+        <aside class="resume-sidebar reveal">
+
+          <div class="resume-contact-card">
+            <div class="resume-avatar">Ω</div>
+            <!-- EDIT: Your name -->
+            <div class="resume-name">Your Name</div>
+            <div class="resume-role-tag">Full Stack · Sound Eng.</div>
+            <div class="resume-contact-list">
+              <!-- EDIT: Your contact info -->
+              <div class="resume-contact-item">
+                <span class="resume-contact-icon">✉</span>
+                <span>your.email@example.com</span>
+              </div>
+              <div class="resume-contact-item">
+                <span class="resume-contact-icon">🌐</span>
+                <span>yourwebsite.com</span>
+              </div>
+              <div class="resume-contact-item">
+                <span class="resume-contact-icon">📍</span>
+                <span>Chanthaburi, Thailand</span>
+              </div>
+              <div class="resume-contact-item">
+                <span class="resume-contact-icon">⌥</span>
+                <!-- EDIT: GitHub username -->
+                <span>github.com/username</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Download CV -->
+          <div class="download-card">
+            <p data-i18n="resume.download">Download full CV as PDF</p>
+            <!--
+              EDIT: Replace "#" with path to your PDF, e.g. "assets/resume.pdf"
+              The PDF should be placed in: assets/resume.pdf
+            -->
+            <a href="assets/resume.pdf" class="btn btn-gold" download
+               style="width:100%;justify-content:center">
+              <span>⬇</span>
+              <span data-i18n="resume.download">Download PDF</span>
+            </a>
+          </div>
+
+        </aside>
+
+        <!-- Main CV Content -->
+        <div>
+
+          <!-- Education -->
+          <div class="resume-section">
+            <h2 class="resume-section-title reveal">
+              <span>🎓</span> <span data-i18n="resume.edu">Education</span>
+            </h2>
+            <!-- EDIT: Update education entries -->
+            <div class="cv-entry reveal">
+              <div class="cv-year">2022–Now</div>
+              <div>
+                <div class="cv-content-title">B.Sc. Information Technology &amp; Data Science</div>
+                <div class="cv-content-org">Burapha University, Chanthaburi Campus</div>
+                <p class="cv-content-desc">
+                  Focus on software development, data analysis, and emerging technologies.
+                  <!-- EDIT: Add notable coursework, GPA, achievements -->
+                  GPA: X.XX · Notable courses: Web Programming, Database Systems, Data Analytics
+                </p>
+              </div>
+            </div>
+            <div class="cv-entry reveal">
+              <div class="cv-year">2019–2022</div>
+              <div>
+                <!-- EDIT: High school details -->
+                <div class="cv-content-title">High School Diploma</div>
+                <div class="cv-content-org">Your School Name</div>
+                <p class="cv-content-desc">Science &amp; Technology track. <!-- Add achievements --></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience -->
+          <div class="resume-section">
+            <h2 class="resume-section-title reveal">
+              <span>⚡</span> <span data-i18n="resume.exp">Experience</span>
+            </h2>
+            <!-- EDIT: Your experiences -->
+            <div class="cv-entry reveal">
+              <div class="cv-year">2025</div>
+              <div>
+                <div class="cv-content-title">Sound Engineering Intern</div>
+                <!-- EDIT: Company/studio name -->
+                <div class="cv-content-org">Company / Studio Name · Authorized Special Internship</div>
+                <p class="cv-content-desc">
+                  Responsible for front-of-house mixing, PA system setup and tuning,
+                  monitor mixing, and studio recording sessions.
+                  <!-- EDIT: Add specific responsibilities and achievements -->
+                </p>
+              </div>
+            </div>
+            <div class="cv-entry reveal">
+              <div class="cv-year">2024</div>
+              <div>
+                <!-- EDIT -->
+                <div class="cv-content-title">Web Development Project</div>
+                <div class="cv-content-org">University Project · Team Lead</div>
+                <p class="cv-content-desc">
+                  <!-- EDIT: Describe the project -->
+                  Built a [what it does] using [tech stack]. Deployed on [platform].
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="resume-section">
+            <h2 class="resume-section-title reveal"><span>🛠</span> Skills</h2>
+            <div class="skills-two-col">
+              <div class="skills-group reveal">
+                <h3 class="skills-group-title" style="font-family:var(--font-tech);font-size:0.8rem;color:var(--accent-gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:20px">Development</h3>
+                <!-- EDIT: Your tech skills -->
+                <div class="skill-item">
+                  <div class="skill-header"><span class="skill-name">HTML/CSS/JS</span><span class="skill-pct">85%</span></div>
+                  <div class="skill-track"><div class="skill-bar-fill" data-pct="85"></div></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-header"><span class="skill-name">Python</span><span class="skill-pct">75%</span></div>
+                  <div class="skill-track"><div class="skill-bar-fill" data-pct="75"></div></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-header"><span class="skill-name">SQL / Database</span><span class="skill-pct">70%</span></div>
+                  <div class="skill-track"><div class="skill-bar-fill" data-pct="70"></div></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-header"><span class="skill-name">React / Node.js</span><span class="skill-pct">65%</span></div>
+                  <div class="skill-track"><div class="skill-bar-fill" data-pct="65"></div></div>
+                </div>
+              </div>
+              <div class="skills-group reveal" style="transition-delay:0.1s">
+                <h3 class="skills-group-title" style="font-family:var(--font-tech);font-size:0.8rem;color:var(--accent-cyan);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:20px">Sound &amp; Music</h3>
+                <!-- EDIT -->
+                <div class="skill-item">
+                  <div class="skill-header"><span class="skill-name">Sound Engineering</span><span class="skill-pct">80%</span></div>
+                  <div class="skill-track"><div class="skill-bar-fill" data-pct="80"></div></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-header"><span class="skill-name">Music Production</span><span class="skill-pct">75%</span></div>
+                  <div class="skill-track"><div class="skill-bar-fill" data-pct="75"></div></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-header"><span class="skill-name">Mixing &amp; Mastering</span><span class="skill-pct">70%</span></div>
+                  <div class="skill-track"><div class="skill-bar-fill" data-pct="70"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Languages -->
+          <div class="resume-section">
+            <h2 class="resume-section-title reveal"><span>🌐</span> Languages</h2>
+            <div style="display:flex;gap:12px;flex-wrap:wrap" class="reveal">
+              <!-- EDIT -->
+              <span class="tag tag-gold">Thai — Native</span>
+              <span class="tag tag-cyan">English — Intermediate</span>
+            </div>
+          </div>
+
+          <!-- Certifications / Awards -->
+          <div class="resume-section">
+            <h2 class="resume-section-title reveal"><span>🏆</span> Certifications &amp; Awards</h2>
+            <!-- EDIT: Add if you have any -->
+            <div class="cv-entry reveal">
+              <div class="cv-year">2024</div>
+              <div>
+                <div class="cv-content-title">Certification / Award Name</div>
+                <div class="cv-content-org">Issuing Organization</div>
+                <p class="cv-content-desc">Brief description. Remove this section if not applicable yet.</p>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /main content -->
+
+      </div><!-- /resume-layout -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="nav-logo" style="margin-bottom:12px"><span class="logo-symbol">Ω</span><span>Portfolio</span></div>
+          <p class="footer-tagline" data-i18n="footer.tagline">"Built with code, shaped by sound, inspired by the ancient."</p>
+        </div>
+        <div class="footer-social">
+          <a href="#" class="social-btn">⌥</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">f</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025. <span data-i18n="footer.rights">All rights reserved.</span></span>
+        <div id="visitorCounter" title="Total page views"></div>
+        <span class="label-tech" style="font-size:0.68rem">Resume</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/visitor-counter.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/bg-canvas.js"></script>
+  <script src="js/audio-ambient.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => { if (typeof initLanguage === 'function') initLanguage(); if (typeof initVisitorCounter === 'function') initVisitorCounter(); });</script>
+</body>
+</html>

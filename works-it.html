@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="IT & Data Science Projects — Full Stack Development, Data Analysis, Web Applications.">
+  <title>Works — IT &amp; Data Science · Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .page-header {
+      padding: 160px 0 60px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .page-header-orb {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(74, 45, 143, 0.15);
+      filter: blur(100px);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .page-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    /* Filter tabs */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 40px 0 50px;
+    }
+
+    .filter-btn {
+      padding: 8px 20px;
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      border-radius: 99px;
+      font-family: var(--font-tech);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      background: transparent;
+      cursor: none;
+      transition: all 0.3s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: rgba(201, 168, 76, 0.1);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    /* Projects large grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 28px;
+    }
+
+    .project-card-large .split-wrap {
+      height: 260px;
+    }
+
+    .card-github {
+      padding: 4px 10px;
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .card-github:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    /* Empty state */
+    .empty-slot {
+      border: 2px dashed rgba(201, 168, 76, 0.15);
+      border-radius: var(--radius-md);
+      padding: 60px 30px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-slot p {
+      font-family: var(--font-tech);
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><span class="logo-symbol">Ω</span><span>Portfolio</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link" data-page="index.html" data-i18n="nav.home">Home</a></li>
+        <li><a href="about.html" class="nav-link" data-page="about.html" data-i18n="nav.about">About</a></li>
+        <li class="nav-item-dropdown">
+          <a href="#" class="nav-link dropdown-trigger active" data-i18n="nav.works">Works <span
+              class="arrow">▾</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="works-it.html" class="dropdown-item active" data-page="works-it.html"><span
+                  class="item-icon">💻</span><span data-i18n="nav.works.it">IT &amp; Data Science</span></a></li>
+            <li><a href="works-music.html" class="dropdown-item" data-page="works-music.html"><span
+                  class="item-icon">🎵</span><span data-i18n="nav.works.music">Music &amp; Sound</span></a></li>
+          </ul>
+        </li>
+        <li><a href="resume.html" class="nav-link" data-page="resume.html" data-i18n="nav.resume">Resume</a></li>
+        <li><a href="contact.html" class="nav-link" data-page="contact.html" data-i18n="nav.contact">Contact</a></li>
+        <li>
+          <div class="lang-toggle"><button class="lang-btn active" data-lang="en">EN</button><button class="lang-btn"
+              data-lang="th">TH</button></div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-orb"></div>
+    <p class="label-tech hero-animate-1">IT &amp; Data Science</p>
+    <h1 class="hero-animate-2"><span class="text-gold">Tech</span> Projects</h1>
+    <p class="hero-animate-3" style="color:var(--text-muted);max-width:500px;margin:16px auto 0;font-size:1rem">
+      Web applications, data analysis, algorithms — built with curiosity and precision.
+    </p>
+  </div>
+
+  <main class="section" style="padding-top:20px">
+    <div class="container">
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web Dev</button>
+        <button class="filter-btn" data-filter="data">Data Science</button>
+        <button class="filter-btn" data-filter="app">App</button>
+        <button class="filter-btn" data-filter="other">Other</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-grid stagger-children">
+
+        <!--
+          HOW TO ADD A NEW PROJECT:
+          1. Copy one <article class="project-card project-card-large reveal"> block
+          2. Change: split-wrap background-image URL, card-tags, card-title, card-desc
+          3. Add your GitHub/demo link to card-github href
+          4. Set data-category to match your filter buttons (web / data / app / other)
+        -->
+
+        <!-- 1. IRAC -->
+        <article class="project-card project-card-large reveal" data-category="web">
+          <div class="split-wrap" style="height:260px">
+            <div class="split-top"
+              style="background-image:url('assets/images/greek_columns.png'); background-color:var(--bg-secondary)">
+            </div>
+            <div class="split-bot"
+              style="background-image:url('assets/images/greek_columns.png'); background-color:var(--bg-secondary)">
+            </div>
+            <div class="split-label">Web Dev</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag tag-gold">Hardware IoT</span>
+              <span class="tag tag-cyan">Node.js</span>
+              <span class="tag tag-purple">Frontend</span>
+            </div>
+            <h3 class="card-title">IRAC</h3>
+            <p class="card-desc">
+              ระบบตรวจสอบและควบคุมฮาร์ดแวร์ ประกอบด้วย Backend และ Frontend แบ่งเป็น 2 ส่วน
+            </p>
+            <div class="card-footer">
+              <a href="https://github.com/phumvivatsangpech-hub/irac_Fontend.git" class="card-github" target="_blank">⌥
+                GitHub (FE)</a>
+              <a href="project-irac.html" class="btn btn-outline" style="padding:8px 16px;font-size:0.78rem">View
+                Details →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Durian Watering System -->
+        <article class="project-card project-card-large reveal" data-category="web">
+          <div class="split-wrap" style="height:260px">
+            <div class="split-top"
+              style="background-image:url('assets/images/durian-app.png'); background-color:var(--bg-secondary)"></div>
+            <div class="split-bot"
+              style="background-image:url('assets/images/durian-app.png'); background-color:var(--bg-secondary)"></div>
+            <div class="split-label">Web Dev</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag tag-gold">IoT Agriculture</span>
+              <span class="tag tag-cyan">Express.js</span>
+              <span class="tag tag-purple">DB</span>
+            </div>
+            <h3 class="card-title">Durian Watering System</h3>
+            <p class="card-desc">
+              ระบบควบคุมการรดน้ำสวนทุเรียนอัตโนมัติ พร้อมแดชบอร์ดติดตามข้อมูล (Frontend + Backend)
+            </p>
+            <div class="card-footer">
+              <a href="https://github.com/phumvivatsangpech-hub/durian-watering-fontend.git" class="card-github"
+                target="_blank">⌥ GitHub (FE)</a>
+              <a href="project-durian.html" class="btn btn-outline" style="padding:8px 16px;font-size:0.78rem">View
+                Details →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Buu Chan Music Room Booking -->
+        <article class="project-card project-card-large reveal" data-category="web">
+          <div class="split-wrap" style="height:260px">
+            <div class="split-top"
+              style="background-image:url('assets/images/greek_columns.png'); background-color:var(--bg-secondary)">
+            </div>
+            <div class="split-bot"
+              style="background-image:url('assets/images/greek_columns.png'); background-color:var(--bg-secondary)">
+            </div>
+            <div class="split-label">Web Dev</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag tag-gold">Booking System</span>
+              <span class="tag tag-cyan">Full-Stack</span>
+            </div>
+            <h3 class="card-title">Buu Chan Music Room Booking</h3>
+            <p class="card-desc">
+              ระบบจองห้องซ้อมดนตรี ม.บูรพา วิทยาเขตจันทบุรี จัดการตารางจองและข้อมูลผู้ใช้
+            </p>
+            <div class="card-footer">
+              <a href="https://github.com/phumvivatsangpech-hub/MusicRoom-booking-system.git" class="card-github"
+                target="_blank">⌥ GitHub</a>
+              <a href="project-music.html" class="btn btn-outline" style="padding:8px 16px;font-size:0.78rem">View
+                Details →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Weather Web -->
+        <article class="project-card project-card-large reveal" data-category="web">
+          <div class="split-wrap" style="height:260px">
+            <div class="split-top"
+              style="background-image:url('assets/images/greek_statue.png'); background-color:var(--bg-secondary)">
+            </div>
+            <div class="split-bot"
+              style="background-image:url('assets/images/greek_statue.png'); background-color:var(--bg-secondary)">
+            </div>
+            <div class="split-label">Web Dev</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag tag-gold">API Integration</span>
+              <span class="tag tag-cyan">HTML/CSS/JS</span>
+            </div>
+            <h3 class="card-title">Weather Web</h3>
+            <p class="card-desc">
+              เว็บแอปพลิเคชันพยากรณ์อากาศที่ดึงข้อมูลผ่าน API แสดงอุณหภูมิและสภาพอากาศแบบเรียลไทม์
+            </p>
+            <div class="card-footer">
+              <a href="https://github.com/phumvivatsangpech-hub/Weather_Web_Project.git" class="card-github"
+                target="_blank">⌥ GitHub</a>
+              <a href="project-weather.html" class="btn btn-outline" style="padding:8px 16px;font-size:0.78rem">View
+                Details →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. EQ Ear Training App -->
+        <article class="project-card project-card-large reveal" data-category="app">
+          <div class="split-wrap" style="height:260px">
+            <div class="split-top"
+              style="background-image:url('assets/images/greek_columns.png'); background-color:var(--bg-secondary)">
+            </div>
+            <div class="split-bot"
+              style="background-image:url('assets/images/greek_columns.png'); background-color:var(--bg-secondary)">
+            </div>
+            <div class="split-label">Application</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag tag-gold">Flutter</span>
+              <span class="tag tag-cyan">Dart</span>
+              <span class="tag tag-purple">Audio Audio DSP</span>
+            </div>
+            <h3 class="card-title">EQ Ear Training App</h3>
+            <p class="card-desc">
+              แอปพลิเคชันฝึกหูสำหรับการปรับ EQ ช่วยฝึกทักษะ Sound Engineer
+            </p>
+            <div class="card-footer">
+              <a href="https://github.com/phumvivatsangpech-hub/EQ-ear-tainning.git" class="card-github"
+                target="_blank">⌥ GitHub</a>
+              <a href="project-eq-ear.html" class="btn btn-outline" style="padding:8px 16px;font-size:0.78rem">View
+                Details →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. J-Saturation VST Plugin -->
+        <article class="project-card project-card-large reveal" data-category="app">
+          <div class="split-wrap" style="height:260px">
+            <div class="split-top"
+              style="background-image:url('assets/images/greek_statue.png'); background-color:var(--bg-secondary)">
+            </div>
+            <div class="split-bot"
+              style="background-image:url('assets/images/greek_statue.png'); background-color:var(--bg-secondary)">
+            </div>
+            <div class="split-label">Software / VST</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag tag-gold">C++</span>
+              <span class="tag tag-cyan">JUCE Framework</span>
+            </div>
+            <h3 class="card-title">J-Saturation VST Plugin</h3>
+            <p class="card-desc">
+              ปลั๊กอิน Audio VST สำหรับสายมิกซ์เสียง ออกแบบและพัฒนาด้วยตนเองเพื่อสร้าง Saturation sound
+            </p>
+            <div class="card-footer">
+              <a href="https://github.com/phumvivatsangpech-hub/Suturation_Plugin_BY-Tonkla.git" class="card-github"
+                target="_blank">⌥ GitHub</a>
+              <a href="project-jsat.html" class="btn btn-outline" style="padding:8px 16px;font-size:0.78rem">View
+                Details →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Python Data Science -->
+        <article class="project-card project-card-large reveal" data-category="data">
+          <div class="split-wrap" style="height:260px">
+            <div class="split-top"
+              style="background-image:url('assets/images/greek_columns.png'); background-color:var(--bg-secondary)">
+            </div>
+            <div class="split-bot"
+              style="background-image:url('assets/images/greek_columns.png'); background-color:var(--bg-secondary)">
+            </div>
+            <div class="split-label">Data Science</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag tag-gold">Python</span>
+              <span class="tag tag-cyan">Pandas</span>
+              <span class="tag tag-purple">Analysis</span>
+            </div>
+            <h3 class="card-title">Data Science Project</h3>
+            <p class="card-desc">
+              (เตรียมอัปเดตข้อมูล) โปรเจกต์วิเคราะห์ข้อมูลและสร้าง Model ด้วยภาษา Python
+            </p>
+            <div class="card-footer">
+              <a href="#" class="card-github" target="_blank">⌥ GitHub</a>
+              <a href="project-datascience.html" class="btn btn-outline" style="padding:8px 16px;font-size:0.78rem">View
+                Details →</a>
+            </div>
+          </div>
+        </article>
+
+      </div><!-- /projects-grid -->
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="nav-logo" style="margin-bottom:12px"><span class="logo-symbol">Ω</span><span>Portfolio</span>
+          </div>
+          <p class="footer-tagline" data-i18n="footer.tagline">"Built with code, shaped by sound, inspired by the
+            ancient."</p>
+        </div>
+        <div class="footer-social">
+          <a href="#" class="social-btn">⌥</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">f</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025. <span data-i18n="footer.rights">All rights reserved.</span></span>
+        <div id="visitorCounter" title="Total page views"></div>
+        <span class="label-tech" style="font-size:0.68rem">IT Works</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/visitor-counter.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/bg-canvas.js"></script>
+  <script src="js/audio-ambient.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof initLanguage === 'function') initLanguage();
+      if (typeof initVisitorCounter === 'function') initVisitorCounter();
+
+      // Filter functionality
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card[data-category]');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.getAttribute('data-filter');
+
+          projectCards.forEach(card => {
+            if (filter === 'all' || card.getAttribute('data-category') === filter) {
+              card.style.display = '';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>

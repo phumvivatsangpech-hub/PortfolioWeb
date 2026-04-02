@@ -1,0 +1,180 @@
+/* ============================================================
+   INTRO.CSS — Standalone GSAP Zoom Intro
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body.intro-body {
+  background: #0c0b0f;
+  color: #f0ece4;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  overflow-x: hidden;
+  /* Basic scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #0c0b0f; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#c9a84c, #4a2d8f);
+    border-radius: 99px;
+  }
+}
+
+.wrapper,
+.content {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+/* ── The Center Overlay Text ── */
+.intro-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 5; /* Above clouds */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  text-align: center;
+  pointer-events: none;
+}
+
+.intro-overlay h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-style: italic;
+  color: #c9a84c; /* Accent Gold */
+  margin-bottom: 12px;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.8);
+}
+
+.intro-overlay p {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  font-weight: 900;
+  color: #f0ece4;
+  line-height: 1;
+  text-shadow: 0 4px 40px rgba(0,0,0,0.9);
+}
+
+.scroll-hint {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-top: 60px;
+  animation: bounce-hint 2s infinite ease-in-out;
+}
+
+@keyframes bounce-hint {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50%      { transform: translateY(10px); opacity: 0.8; }
+}
+
+/* ── Background Content Sections ── */
+.content {
+  overflow-x: hidden;
+}
+
+.content .section {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+/* Deep Space/Sky background */
+.content .section.hero {
+  background: radial-gradient(circle at center, #232033 0%, #0c0b0f 80%);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: opacity 0.5s ease;
+}
+
+.gradient-purple, .gradient-blue {
+  height: auto;
+  min-height: 50vh;
+}
+
+/* The poem/story text container */
+.story-text {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-width: 800px;
+  width: 90%;
+  margin: 0 auto;
+  text-align: center;
+  line-height: 2;
+  color: #e8dcc8; /* Accent Cream */
+  z-index: 2;
+}
+
+.story-line {
+  font-size: clamp(1.2rem, 3vw, 2.2rem);
+  margin-bottom: 16px;
+  text-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+
+/* Skip / Enter Button */
+.skip-btn {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 12px 32px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0c0b0f;
+  background: linear-gradient(135deg, #c9a84c, #a0792e);
+  border-radius: 6px;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+  opacity: 0; /* Hidden initially, shown via GSAP at end of timeline */
+  pointer-events: auto;
+}
+
+.skip-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 30px rgba(201,168,76,0.5);
+}
+
+/* ── Foreground Image (Cloud Hole) ── */
+.image-container {
+  width: 100%;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3; /* Below overlay text, above background */
+  perspective: 500px;
+  overflow: hidden;
+  pointer-events: none; /* Let clicks pass through */
+}
+
+/* Transparent cloud mask */
+.cloud-hole {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+  /* Simulated clouds with a transparent center */
+  background: radial-gradient(circle at center, transparent 15%, transparent 20%, rgba(12,11,15,0.8) 45%, #0c0b0f 70%),
+              url('data:image/svg+xml,%3Csvg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.15"/%3E%3C/svg%3E');
+  background-size: cover;
+  background-position: center;
+}

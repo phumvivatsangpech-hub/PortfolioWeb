@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Contact — Get in touch for Full Stack Development or Sound Engineering opportunities.">
+  <title>Contact · Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .page-header {
+      padding: 160px 0 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .orb-left {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      top: 0;
+      left: -100px;
+      background: rgba(74, 45, 143, 0.15);
+      filter: blur(120px);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: glow-pulse 8s infinite alternate-reverse;
+    }
+
+    .orb-right {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      bottom: -100px;
+      right: -50px;
+      background: rgba(201, 168, 76, 0.08);
+      filter: blur(100px);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: glow-pulse 10s infinite alternate;
+    }
+
+    /* Contact Layout */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 60px;
+      align-items: start;
+    }
+
+    @media (max-width:800px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Form */
+    .contact-form-card {
+      background: rgba(12, 11, 15, 0.4);
+      backdrop-filter: blur(16px) saturate(1.2);
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(201, 168, 76, 0.05);
+    }
+
+    /* Info side */
+    .contact-info-card {
+      background: rgba(12, 11, 15, 0.4);
+      backdrop-filter: blur(16px) saturate(1.2);
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(201, 168, 76, 0.05);
+    }
+
+    .contact-info-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .contact-channel {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .contact-channel:last-child {
+      border-bottom: none;
+    }
+
+    .channel-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: rgba(201, 168, 76, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      min-width: 44px;
+    }
+
+    .channel-label {
+      font-family: var(--font-tech);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .channel-value {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .channel-link {
+      font-size: 0.9rem;
+      color: var(--accent-gold);
+      transition: color 0.2s;
+    }
+
+    .channel-link:hover {
+      color: var(--accent-gold-light);
+    }
+
+    /* Social grid */
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .social-card {
+      background: var(--bg-secondary);
+      border: 1px solid rgba(201, 168, 76, 0.1);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: none;
+    }
+
+    .social-card:hover {
+      border-color: rgba(201, 168, 76, 0.3);
+      transform: translateY(-3px);
+    }
+
+    .social-card-icon {
+      font-size: 1.3rem;
+    }
+
+    .social-card-label {
+      font-family: var(--font-tech);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .social-card-handle {
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Success message */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 30px;
+      background: rgba(201, 168, 76, 0.06);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      border-radius: var(--radius-md);
+      margin-top: 20px;
+    }
+
+    .form-success.show {
+      display: block;
+    }
+
+    .form-success-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><span class="logo-symbol">Ω</span><span>Portfolio</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
+        <li><a href="about.html" class="nav-link" data-i18n="nav.about">About</a></li>
+        <li class="nav-item-dropdown">
+          <a href="#" class="nav-link dropdown-trigger" data-i18n="nav.works">Works <span class="arrow">▾</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="works-it.html" class="dropdown-item"><span class="item-icon">💻</span><span
+                  data-i18n="nav.works.it">IT &amp; Data Science</span></a></li>
+            <li><a href="works-music.html" class="dropdown-item"><span class="item-icon">🎵</span><span
+                  data-i18n="nav.works.music">Music &amp; Sound</span></a></li>
+          </ul>
+        </li>
+        <li><a href="resume.html" class="nav-link" data-i18n="nav.resume">Resume</a></li>
+        <li><a href="contact.html" class="nav-link active" data-i18n="nav.contact">Contact</a></li>
+        <li>
+          <div class="lang-toggle"><button class="lang-btn active" data-lang="en">EN</button><button class="lang-btn"
+              data-lang="th">TH</button></div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="orb-left"></div>
+    <div class="orb-right"></div>
+    <p class="label-tech hero-animate-1" data-i18n="contact.label">Contact</p>
+    <h1 class="hero-animate-2">
+      Let's <span class="text-gold">Connect</span>
+    </h1>
+    <p class="hero-animate-3" style="color:var(--text-muted);max-width:500px;margin:16px auto 0"
+      data-i18n="contact.desc">
+      Whether you're looking for a Full Stack Developer or Sound Engineer — I'd love to connect.
+    </p>
+  </div>
+
+  <main class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- Contact Form -->
+        <div class="contact-form-card reveal">
+          <h2 style="font-family:var(--font-serif);font-size:1.5rem;margin-bottom:28px">
+            Send a Message
+          </h2>
+          <!--
+            EDIT: To make this form actually send emails, you can use:
+            - Formspree: change action="https://formspree.io/f/YOUR_ID" method="POST"
+            - EmailJS: use their JS SDK
+            - Or link to your backend
+          -->
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+              <label class="form-label" for="nameInput" data-i18n="contact.name">Phumvivat Sangpech</label>
+              <input type="text" id="nameInput" class="form-input" data-i18n-placeholder="contact.name"
+                placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emailInput" data-i18n="contact.email">phumvivatsangpech@gmail.com</label>
+              <input type="email" id="emailInput" class="form-input" data-i18n-placeholder="contact.email"
+                placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="msgInput" data-i18n="contact.message">Message</label>
+              <textarea id="msgInput" class="form-textarea" data-i18n-placeholder="contact.message"
+                placeholder="Your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">
+              <span data-i18n="contact.send">Send Message</span>
+              <span>→</span>
+            </button>
+          </form>
+
+          <div class="form-success" id="formSuccess">
+            <div class="form-success-icon">✨</div>
+            <strong style="font-family:var(--font-serif);font-size:1.2rem">Message Sent!</strong>
+            <p style="color:var(--text-muted);font-size:0.875rem;margin-top:6px">I'll get back to you as soon as
+              possible.</p>
+          </div>
+        </div>
+
+        <!-- Right side info -->
+        <aside>
+
+          <!-- Contact channels -->
+          <div class="contact-info-card reveal">
+            <div class="contact-info-title">Contact Info</div>
+
+            <!-- EDIT: Your email -->
+            <div class="contact-channel">
+              <div class="channel-icon">✉</div>
+              <div>
+                <div class="channel-label">Email</div>
+                <a href="mailto:phumvivatsangpech@gmail.com" class="channel-link">phumvivatsangpech@gmail.com</a>
+              </div>
+            </div>
+
+            <!-- EDIT: Your GitHub -->
+            <div class="contact-channel">
+              <div class="channel-icon">⌥</div>
+              <div>
+                <div class="channel-label">GitHub</div>
+                <a href="https://github.com/phumvivatsangpech-hub" class="channel-link"
+                  target="_blank">github.com/phumvivatsangpech-hub</a>
+              </div>
+            </div>
+
+            <!-- EDIT: Your LinkedIn -->
+            <div class="contact-channel">
+              <div class="channel-icon">💼</div>
+              <div>
+                <div class="channel-label">LinkedIn</div>
+                <a href="#" class="channel-link" target="_blank">linkedin.com/in/yourprofile</a>
+              </div>
+            </div>
+
+            <!-- EDIT: Location -->
+            <div class="contact-channel">
+              <div class="channel-icon">📍</div>
+              <div>
+                <div class="channel-label">Location</div>
+                <div class="channel-value">Chanthaburi, Thailand</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Social links -->
+          <div class="reveal" style="transition-delay:0.1s">
+            <p class="label-tech" style="margin-bottom:14px">Social Media</p>
+            <div class="social-grid">
+
+              <!--
+                EDIT: Update href with your actual social profiles
+                and replace "username" with your handles
+              -->
+              <a href="https://github.com/phumvivatsangpech-hub" class="social-card" target="_blank">
+                <span class="social-card-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent-gold)">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.7C6.73 19.91 6.14 18 6.14 18c-.45-1.15-1.1-1.46-1.1-1.46-.9-.62.07-.6.07-.6 1 .07 1.52 1.02 1.52 1.02.88 1.51 2.31 1.07 2.87.82.09-.64.35-1.07.63-1.32C7.14 16.21 4.9 15.4 4.9 11.6c0-1.13.4-2.05 1.05-2.77-.1-.26-.46-1.31.1-2.73 0 0 .86-.28 2.82 1.05A9.85 9.85 0 0 1 12 6.84a9.85 9.85 0 0 1 2.13.29c1.96-1.33 2.82-1.05 2.82-1.05.56 1.42.2 2.47.1 2.73.65.72 1.05 1.64 1.05 2.77 0 3.81-2.25 4.65-4.39 4.9.35.3.65.89.65 1.79v2.66c0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z" />
+                  </svg>
+                </span>
+                <div>
+                  <div class="social-card-label">GitHub</div>
+                  <!-- EDIT -->
+                  <div class="social-card-handle">@phumvivatsangpech-hub</div>
+                </div>
+              </a>
+
+              <a href="#" class="social-card" target="_blank">
+                <span class="social-card-icon" style="color:var(--accent-cyan)">💼</span>
+                <div>
+                  <div class="social-card-label">LinkedIn</div>
+                  <div class="social-card-handle">Phumvivat S.</div>
+                </div>
+              </a>
+
+              <a href="#" class="social-card" target="_blank">
+                <span class="social-card-icon">📘</span>
+                <div>
+                  <div class="social-card-label">Facebook</div>
+                  <!-- EDIT -->
+                  <div class="social-card-handle">Your Name</div>
+                </div>
+              </a>
+
+              <!-- EDIT: Add SoundCloud or YouTube if you have music online -->
+              <a href="#" class="social-card" target="_blank">
+                <span class="social-card-icon" style="color:#ff6600">☁</span>
+                <div>
+                  <div class="social-card-label">SoundCloud</div>
+                  <div class="social-card-handle">@yourprofile</div>
+                </div>
+              </a>
+
+            </div>
+          </div>
+
+        </aside>
+
+      </div><!-- /contact-layout -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="nav-logo" style="margin-bottom:12px"><span class="logo-symbol">Ω</span><span>Portfolio</span>
+          </div>
+          <p class="footer-tagline" data-i18n="footer.tagline">"Built with code, shaped by sound, inspired by the
+            ancient."</p>
+        </div>
+        <div class="footer-social">
+          <a href="#" class="social-btn">⌥</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">f</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025. <span data-i18n="footer.rights">All rights reserved.</span></span>
+        <div id="visitorCounter" title="Total page views"></div>
+        <span class="label-tech" style="font-size:0.68rem">Contact</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/visitor-counter.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/bg-canvas.js"></script>
+  <script src="js/audio-ambient.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof initLanguage === 'function') initLanguage();
+      if (typeof initVisitorCounter === 'function') initVisitorCounter();
+    });
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      // EDIT: Replace this with actual form submission logic
+      // e.g. fetch to Formspree, EmailJS, or your backend
+      const form = document.getElementById('contactForm');
+      const success = document.getElementById('formSuccess');
+      form.style.display = 'none';
+      success.classList.add('show');
+    }
+  </script>
+</body>
+
+</html>
